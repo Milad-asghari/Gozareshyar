@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "Report": {
+      "title": "Report",
+      "description": "A user-owned structured bilingual report generated from audio or notes, edited manually/by voice, reviewed by AI, and ready for export.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the report owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referenceCode": {
+          "type": "string",
+          "description": "Short human-readable report code.",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "titleFa": {
+          "type": "string",
+          "description": "Report title in Persian.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "summaryFa": {
+          "type": "string",
+          "description": "Executive summary in Persian.",
+          "maxLength": 4000
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Identifier of the template used.",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "templateName": {
+          "type": "string",
+          "description": "Display name of the template.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "description": "Lifecycle status of the report.",
+          "enum": ["draft", "reviewed", "finalized"]
+        },
+        "transcript": {
+          "type": "string",
+          "description": "Original verbatim audio transcription.",
+          "maxLength": 40000
+        },
+        "sectionsFa": {
+          "type": "array",
+          "description": "Structured Persian report sections (max 20 items, each with heading and content)."
+        },
+        "detectedTerms": {
+          "type": "array",
+          "description": "Specialized terminology preserved in the report (max 40 strings)."
+        },
+        "reviewSummary": {
+          "type": "string",
+          "description": "AI smart review overall readiness note.",
+          "maxLength": 2000
+        },
+        "reviewItems": {
+          "type": "array",
+          "description": "Structured AI review items (missing items, reminders, suggestions; max 30)."
+        },
+        "titleEn": {
+          "type": "string",
+          "description": "Report title in English.",
+          "maxLength": 240
+        },
+        "summaryEn": {
+          "type": "string",
+          "description": "Executive summary in English.",
+          "maxLength": 4000
+        },
+        "sectionsEn": {
+          "type": "array",
+          "description": "Structured English report sections (max 20 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when report was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when report was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "referenceCode",
+        "titleFa",
+        "summaryFa",
+        "templateId",
+        "templateName",
+        "status",
+        "transcript",
+        "sectionsFa",
+        "detectedTerms",
+        "reviewSummary",
+        "reviewItems",
+        "titleEn",
+        "summaryEn",
+        "sectionsEn",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomTemplate": {
+      "title": "CustomTemplate",
+      "description": "User-defined Persian report template with prompt guidelines and terminology.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the template owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Template name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "domain": {
+          "type": "string",
+          "description": "Domain category.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "promptInstructions": {
+          "type": "string",
+          "description": "Prompt instructions guiding report structure and tone.",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "vocabulary": {
+          "type": "array",
+          "description": "Specialized vocabulary terms (max 40 strings)."
+        },
+        "suggestedSections": {
+          "type": "array",
+          "description": "Recommended section headings (max 15 strings)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "domain",
+        "promptInstructions",
+        "vocabulary",
+        "suggestedSections",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/reports/{reportId}": {
+      "schema": {
+        "$ref": "#/entities/Report"
+      },
+      "description": "Per-user structured bilingual reports and history."
+    },
+    "/users/{userId}/templates/{templateId}": {
+      "schema": {
+        "$ref": "#/entities/CustomTemplate"
+      },
+      "description": "Per-user custom report templates and specialized vocabularies."
+    }
+  }
+}

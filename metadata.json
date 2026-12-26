@@ -1,0 +1,6 @@
+{
+  "name": "گزارش‌یار — دستیار هوشمند گزارش‌نویسی",
+  "description": "وب‌اپ دستیار هوشمند گزارش‌نویسی فارسی و دوزبانه با تبدیل صدا به گزارش ساختارمند، ویرایش صوتی، بررسی هوشمند، خروجی PDF دوزبانه و آرشیو گزارش‌ها.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
